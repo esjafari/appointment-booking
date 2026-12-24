@@ -9,3 +9,6 @@ media/
 .coverage
 
 celerybeat-schedule
+
+# Project docs (guide, plans, phase reports) stay local only
+docs/
