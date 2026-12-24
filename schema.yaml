@@ -1,0 +1,2225 @@
+openapi: 3.0.3
+info:
+  title: سامانه رزرو نوبت آنلاین
+  version: 1.0.0
+  description: مستندات API سامانه رزرو نوبت کلینیک یا سالن.
+paths:
+  /api/v1/admin/appointments/:
+    get:
+      operationId: v1_admin_appointments_retrieve
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - in: query
+        name: date
+        schema:
+          type: string
+      - in: query
+        name: service
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - Admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+  /api/v1/admin/businesses/:
+    get:
+      operationId: v1_admin_businesses_list
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: integer
+      - in: query
+        name: kind
+        schema:
+          type: string
+      - in: query
+        name: ordering
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: یک شماره صفحه‌ در مجموعه نتایج صفحه‌بندی شده.
+        schema:
+          type: integer
+      - in: query
+        name: search
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - Admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBusinessList'
+          description: ''
+  /api/v1/admin/businesses/{id}/:
+    get:
+      operationId: v1_admin_businesses_retrieve
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این business را شناسایی میکند.
+        required: true
+      tags:
+      - Admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+  /api/v1/admin/businesses/{id}/approve/:
+    post:
+      operationId: v1_admin_businesses_approve_create
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این business را شناسایی میکند.
+        required: true
+      tags:
+      - Admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Business'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Business'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Business'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+  /api/v1/admin/businesses/{id}/deactivate/:
+    post:
+      operationId: v1_admin_businesses_deactivate_create
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این business را شناسایی میکند.
+        required: true
+      tags:
+      - Admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Business'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Business'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Business'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+  /api/v1/admin/businesses/{id}/reject/:
+    post:
+      operationId: v1_admin_businesses_reject_create
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این business را شناسایی میکند.
+        required: true
+      tags:
+      - Admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Business'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Business'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Business'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+  /api/v1/admin/stats/:
+    get:
+      operationId: v1_admin_stats_retrieve
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      tags:
+      - Admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminStats'
+          description: ''
+  /api/v1/admin/users/:
+    get:
+      operationId: v1_admin_users_list
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: یک شماره صفحه‌ در مجموعه نتایج صفحه‌بندی شده.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: یک عبارت جستجو.
+        schema:
+          type: string
+      tags:
+      - Admin
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminUserListList'
+          description: ''
+  /api/v1/admin/users/{id}/role/:
+    put:
+      operationId: v1_admin_users_role_update
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUserRoleUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminUserRoleUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminUserRoleUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+    patch:
+      operationId: v1_admin_users_role_partial_update
+      description: APIهای مدیریتی ادمین.
+      summary: مدیریت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUserRoleUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUserRoleUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUserRoleUpdate'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/appointments/:
+    get:
+      operationId: list_appointments
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      parameters:
+      - in: query
+        name: date
+        schema:
+          type: string
+      - in: query
+        name: service
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - Appointment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+    post:
+      operationId: v1_appointments_create
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      tags:
+      - Appointment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentCreate'
+            examples:
+              نمونهدرخواسترزرونوبت:
+                value:
+                  service: 5
+                  start_time: '2026-12-22T09:00:00+03:30'
+                  note: hi
+                summary: نمونه درخواست رزرو نوبت
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AppointmentCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AppointmentCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+              examples:
+                نمونهپاسخرزرونوبت:
+                  value:
+                    id: 12
+                    user: 1
+                    business: 2
+                    service: 5
+                    status: PENDING
+                    price: 250000
+                    duration_minutes: 30
+                    start_time: '2026-12-22T09:00:00+03:30'
+                    end_time: '2026-12-22T09:30:00+03:30'
+                    start_time_jalali: 1405-10-01 09:00
+                    end_time_jalali: 1405-10-01 09:30
+                    date_jalali: '1405-10-01'
+                    payment_deadline: '2026-12-22T09:15:00+03:30'
+                    note: hi
+                    cancel_reason: ''
+                    reminder_sent_at: null
+                    created_at: '2026-12-22T09:00:00+03:30'
+                    updated_at: '2026-12-22T09:00:00+03:30'
+                  summary: نمونه پاسخ رزرو نوبت
+          description: ''
+        '400':
+          description: زمان انتخاب‌شده قابل رزرو نیست.
+        '404':
+          description: خدمت پیدا نشد.
+        '409':
+          description: این زمان در حال رزرو است.
+  /api/v1/appointments/{id}/:
+    get:
+      operationId: retrieve_appointment
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Appointment
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+        '403':
+          description: دسترسی غیرمجاز است.
+        '404':
+          description: نوبت پیدا نشد.
+  /api/v1/appointments/{id}/cancel/:
+    post:
+      operationId: v1_appointments_cancel_create
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Appointment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+  /api/v1/appointments/{id}/complete/:
+    post:
+      operationId: v1_appointments_complete_create
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Appointment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+  /api/v1/appointments/{id}/confirm/:
+    post:
+      operationId: v1_appointments_confirm_create
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Appointment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+  /api/v1/appointments/{id}/no-show/:
+    post:
+      operationId: v1_appointments_no_show_create
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Appointment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+  /api/v1/appointments/{id}/pay/:
+    post:
+      operationId: v1_appointments_pay_create
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Appointment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+  /api/v1/appointments/{id}/reject/:
+    post:
+      operationId: v1_appointments_reject_create
+      description: رزرو و مدیریت نوبت‌ها.
+      summary: نوبت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Appointment
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Appointment'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+          description: ''
+  /api/v1/auth/change-password/:
+    post:
+      operationId: v1_auth_change_password_create
+      description: ثبت‌نام، ورود، تمدید توکن، خروج و مدیریت پروفایل.
+      summary: احراز هویت
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/login/:
+    post:
+      operationId: v1_auth_login_create
+      description: ثبت‌نام، ورود، تمدید توکن، خروج و مدیریت پروفایل.
+      summary: احراز هویت
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Login'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: v1_auth_logout_create
+      description: ثبت‌نام، ورود، تمدید توکن، خروج و مدیریت پروفایل.
+      summary: احراز هویت
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: v1_auth_me_retrieve
+      description: ثبت‌نام، ورود، تمدید توکن، خروج و مدیریت پروفایل.
+      summary: احراز هویت
+      tags:
+      - Authentication
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+    put:
+      operationId: v1_auth_me_update
+      description: ثبت‌نام، ورود، تمدید توکن، خروج و مدیریت پروفایل.
+      summary: احراز هویت
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Profile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Profile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Profile'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+    patch:
+      operationId: v1_auth_me_partial_update
+      description: ثبت‌نام، ورود، تمدید توکن، خروج و مدیریت پروفایل.
+      summary: احراز هویت
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProfile'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: v1_auth_register_create
+      description: ثبت‌نام، ورود، تمدید توکن، خروج و مدیریت پروفایل.
+      summary: احراز هویت
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Register'
+          description: ''
+  /api/v1/auth/token/refresh/:
+    post:
+      operationId: v1_auth_token_refresh_create
+      description: ثبت‌نام، ورود، تمدید توکن، خروج و مدیریت پروفایل.
+      summary: احراز هویت
+      tags:
+      - Authentication
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/blocked-times/{id}/:
+    delete:
+      operationId: v1_blocked_times_destroy
+      description: مدیریت ساعات کاری، تعطیلات و بازه‌های مسدود.
+      summary: زمان‌بندی
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Scheduling
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/businesses/:
+    get:
+      operationId: v1_businesses_list
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: integer
+      - in: query
+        name: kind
+        schema:
+          type: string
+      - in: query
+        name: ordering
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: یک شماره صفحه‌ در مجموعه نتایج صفحه‌بندی شده.
+        schema:
+          type: integer
+      - in: query
+        name: search
+        schema:
+          type: string
+      tags:
+      - Business
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedBusinessList'
+          description: ''
+    post:
+      operationId: v1_businesses_create
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      tags:
+      - Business
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Business'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Business'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Business'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+  /api/v1/businesses/{business_pk}/blocked-times/:
+    get:
+      operationId: v1_businesses_blocked_times_retrieve
+      description: مدیریت ساعات کاری، تعطیلات و بازه‌های مسدود.
+      summary: زمان‌بندی
+      parameters:
+      - in: path
+        name: business_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Scheduling
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: v1_businesses_blocked_times_create
+      description: مدیریت ساعات کاری، تعطیلات و بازه‌های مسدود.
+      summary: زمان‌بندی
+      parameters:
+      - in: path
+        name: business_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Scheduling
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlockedTime'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BlockedTime'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BlockedTime'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          description: No response body
+  /api/v1/businesses/{business_pk}/days-off/:
+    get:
+      operationId: v1_businesses_days_off_retrieve
+      description: مدیریت ساعات کاری، تعطیلات و بازه‌های مسدود.
+      summary: زمان‌بندی
+      parameters:
+      - in: path
+        name: business_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Scheduling
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    post:
+      operationId: v1_businesses_days_off_create
+      description: مدیریت ساعات کاری، تعطیلات و بازه‌های مسدود.
+      summary: زمان‌بندی
+      parameters:
+      - in: path
+        name: business_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Scheduling
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DayOff'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DayOff'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DayOff'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          description: No response body
+  /api/v1/businesses/{business_pk}/working-hours/:
+    get:
+      operationId: v1_businesses_working_hours_retrieve
+      description: مدیریت ساعات کاری، تعطیلات و بازه‌های مسدود.
+      summary: زمان‌بندی
+      parameters:
+      - in: path
+        name: business_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Scheduling
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+    put:
+      operationId: v1_businesses_working_hours_update
+      description: مدیریت ساعات کاری، تعطیلات و بازه‌های مسدود.
+      summary: زمان‌بندی
+      parameters:
+      - in: path
+        name: business_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Scheduling
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkingHour'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WorkingHour'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WorkingHour'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/businesses/{id}/:
+    get:
+      operationId: v1_businesses_retrieve
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این business را شناسایی میکند.
+        required: true
+      tags:
+      - Business
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+    put:
+      operationId: v1_businesses_update
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این business را شناسایی میکند.
+        required: true
+      tags:
+      - Business
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Business'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Business'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Business'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+    patch:
+      operationId: v1_businesses_partial_update
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این business را شناسایی میکند.
+        required: true
+      tags:
+      - Business
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBusiness'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBusiness'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBusiness'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+    delete:
+      operationId: v1_businesses_destroy
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این business را شناسایی میکند.
+        required: true
+      tags:
+      - Business
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/businesses/mine/:
+    get:
+      operationId: v1_businesses_mine_retrieve
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      tags:
+      - Business
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Business'
+          description: ''
+  /api/v1/categories/:
+    get:
+      operationId: v1_categories_list
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: کدام فیلد باید هنگام مرتب‌سازی نتایج استفاده شود.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: یک شماره صفحه‌ در مجموعه نتایج صفحه‌بندی شده.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: یک عبارت جستجو.
+        schema:
+          type: string
+      tags:
+      - Business
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryList'
+          description: ''
+    post:
+      operationId: v1_categories_create
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      tags:
+      - Business
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Category'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Category'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Category'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/categories/{id}/:
+    get:
+      operationId: v1_categories_retrieve
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این category را شناسایی میکند.
+        required: true
+      tags:
+      - Business
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    put:
+      operationId: v1_categories_update
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این category را شناسایی میکند.
+        required: true
+      tags:
+      - Business
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Category'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Category'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Category'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    patch:
+      operationId: v1_categories_partial_update
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این category را شناسایی میکند.
+        required: true
+      tags:
+      - Business
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategory'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategory'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategory'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+    delete:
+      operationId: v1_categories_destroy
+      description: مدیریت کسب‌وکارها و دسته‌بندی‌ها.
+      summary: کسب‌وکار
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این category را شناسایی میکند.
+        required: true
+      tags:
+      - Business
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/days-off/{id}/:
+    delete:
+      operationId: v1_days_off_destroy
+      description: مدیریت ساعات کاری، تعطیلات و بازه‌های مسدود.
+      summary: زمان‌بندی
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Scheduling
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/services/:
+    get:
+      operationId: v1_services_list
+      description: مدیریت خدمات کسب‌وکارها.
+      summary: خدمت
+      parameters:
+      - in: query
+        name: business
+        schema:
+          type: integer
+      - in: query
+        name: include_inactive
+        schema:
+          type: boolean
+      - in: query
+        name: ordering
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: یک شماره صفحه‌ در مجموعه نتایج صفحه‌بندی شده.
+        schema:
+          type: integer
+      tags:
+      - Service
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedServiceList'
+          description: ''
+    post:
+      operationId: v1_services_create
+      description: مدیریت خدمات کسب‌وکارها.
+      summary: خدمت
+      tags:
+      - Service
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Service'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Service'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Service'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+          description: ''
+  /api/v1/services/{id}/slots/:
+    get:
+      operationId: v1_services_slots_retrieve
+      description: مشاهده زمان‌های قابل رزرو.
+      summary: زمان‌های آزاد
+      parameters:
+      - in: query
+        name: date
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Availability
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Slot'
+          description: ''
+  /api/v1/services/{id}/:
+    get:
+      operationId: v1_services_retrieve
+      description: مدیریت خدمات کسب‌وکارها.
+      summary: خدمت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این service را شناسایی میکند.
+        required: true
+      tags:
+      - Service
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+          description: ''
+    put:
+      operationId: v1_services_update
+      description: مدیریت خدمات کسب‌وکارها.
+      summary: خدمت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این service را شناسایی میکند.
+        required: true
+      tags:
+      - Service
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Service'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Service'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Service'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+          description: ''
+    patch:
+      operationId: v1_services_partial_update
+      description: مدیریت خدمات کسب‌وکارها.
+      summary: خدمت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این service را شناسایی میکند.
+        required: true
+      tags:
+      - Service
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedService'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedService'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedService'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Service'
+          description: ''
+    delete:
+      operationId: v1_services_destroy
+      description: مدیریت خدمات کسب‌وکارها.
+      summary: خدمت
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: یک مقداد عدد یکتا که این service را شناسایی میکند.
+        required: true
+      tags:
+      - Service
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    AdminStats:
+      type: object
+      properties:
+        users_count:
+          type: integer
+          readOnly: true
+        businesses_by_status:
+          type: object
+          additionalProperties:
+            type: integer
+          readOnly: true
+        appointments_by_status:
+          type: object
+          additionalProperties:
+            type: integer
+          readOnly: true
+        appointments_today:
+          type: integer
+          readOnly: true
+      required:
+      - appointments_by_status
+      - appointments_today
+      - businesses_by_status
+      - users_count
+    AdminUserList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        phone:
+          type: string
+          readOnly: true
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+        is_staff:
+          type: boolean
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - date_joined
+      - email
+      - full_name
+      - id
+      - is_active
+      - is_staff
+      - phone
+      - role
+    AdminUserRoleUpdate:
+      type: object
+      properties:
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+    Appointment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+        business:
+          type: integer
+          readOnly: true
+        service:
+          type: integer
+          readOnly: true
+        status:
+          type: string
+          readOnly: true
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,0})?$
+          readOnly: true
+        duration_minutes:
+          type: integer
+          readOnly: true
+        start_time:
+          type: string
+          readOnly: true
+        end_time:
+          type: string
+          readOnly: true
+        start_time_jalali:
+          type: string
+          readOnly: true
+        end_time_jalali:
+          type: string
+          readOnly: true
+        date_jalali:
+          type: string
+          readOnly: true
+        payment_deadline:
+          type: string
+          readOnly: true
+        note:
+          type: string
+          readOnly: true
+        cancel_reason:
+          type: string
+          readOnly: true
+        reminder_sent_at:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          readOnly: true
+        updated_at:
+          type: string
+          readOnly: true
+      required:
+      - business
+      - cancel_reason
+      - created_at
+      - date_jalali
+      - duration_minutes
+      - end_time
+      - end_time_jalali
+      - id
+      - note
+      - payment_deadline
+      - price
+      - reminder_sent_at
+      - service
+      - start_time
+      - start_time_jalali
+      - status
+      - updated_at
+      - user
+    AppointmentCreate:
+      type: object
+      properties:
+        service:
+          type: integer
+        start_time:
+          type: string
+          format: date-time
+        note:
+          type: string
+          default: ''
+      required:
+      - service
+      - start_time
+    BlankEnum:
+      enum:
+      - ''
+    BlockedTime:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        reason:
+          type: string
+          maxLength: 255
+      required:
+      - end_time
+      - id
+      - start_time
+    Business:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        owner:
+          type: integer
+          readOnly: true
+        category:
+          type: integer
+          nullable: true
+        name:
+          type: string
+          maxLength: 200
+        kind:
+          oneOf:
+          - $ref: '#/components/schemas/KindEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        description:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+          maxLength: 20
+        image:
+          type: string
+          format: uri
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - address
+      - created_at
+      - description
+      - id
+      - name
+      - owner
+      - phone
+      - status
+      - updated_at
+    Category:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        is_active:
+          type: boolean
+      required:
+      - id
+      - name
+    ChangePassword:
+      type: object
+      properties:
+        current_password:
+          type: string
+          writeOnly: true
+        new_password:
+          type: string
+          writeOnly: true
+      required:
+      - current_password
+      - new_password
+    DayOff:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        date:
+          type: string
+          format: date
+        date_jalali:
+          type: string
+          readOnly: true
+        reason:
+          type: string
+          maxLength: 255
+      required:
+      - date
+      - date_jalali
+      - id
+    KindEnum:
+      enum:
+      - clinic
+      - salon
+      type: string
+      description: |-
+        * `clinic` - Clinic
+        * `salon` - Salon
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    PaginatedAdminUserListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUserList'
+    PaginatedBusinessList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Business'
+    PaginatedCategoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+    PaginatedServiceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Service'
+    PatchedAdminUserRoleUpdate:
+      type: object
+      properties:
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+    PatchedBusiness:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        owner:
+          type: integer
+          readOnly: true
+        category:
+          type: integer
+          nullable: true
+        name:
+          type: string
+          maxLength: 200
+        kind:
+          oneOf:
+          - $ref: '#/components/schemas/KindEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        description:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+          maxLength: 20
+        image:
+          type: string
+          format: uri
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        is_active:
+          type: boolean
+    PatchedProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+    PatchedService:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        business:
+          type: integer
+        name:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        duration_minutes:
+          type: integer
+          minimum: 1
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,0})?$
+        is_active:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    Profile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+      required:
+      - email
+      - full_name
+      - id
+      - role
+    Register:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        full_name:
+          type: string
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - full_name
+      - password
+    RoleEnum:
+      enum:
+      - customer
+      - owner
+      type: string
+      description: |-
+        * `customer` - Customer
+        * `owner` - Owner
+    Service:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        business:
+          type: integer
+        name:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        duration_minutes:
+          type: integer
+          minimum: 1
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,0})?$
+        is_active:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - business
+      - created_at
+      - description
+      - duration_minutes
+      - id
+      - is_active
+      - name
+      - price
+      - updated_at
+    Slot:
+      type: object
+      properties:
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+        start_time_jalali:
+          type: string
+        end_time_jalali:
+          type: string
+      required:
+      - end_time
+      - end_time_jalali
+      - start_time
+      - start_time_jalali
+    StatusEnum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      - inactive
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `approved` - Approved
+        * `rejected` - Rejected
+        * `inactive` - Inactive
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          writeOnly: true
+      required:
+      - access
+      - refresh
+    WorkingHour:
+      type: object
+      properties:
+        weekday:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+      required:
+      - end_time
+      - start_time
+      - weekday
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
